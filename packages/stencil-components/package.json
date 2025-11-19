@@ -16,7 +16,7 @@
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
     "serve": "stencil build --serve",
-    "lighthouse": "npm run build && npm run serve -- --port 3002 & sleep 5 && lighthouse http://localhost:3002 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless\" && kill %1",
+    "lighthouse": "npm run build && npx serve www -l 3002 -n & SERVER_PID=$! && ./wait-for-server.sh http://localhost:3002 && CHROME_PATH=$(./find-chrome.sh) lighthouse http://localhost:3002 --config-path=./lighthouse.config.js --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless --no-sandbox --disable-dev-shm-usage\" && kill $SERVER_PID",
     "analyze": "npm run build && stencil build --stats"
   },
   "dependencies": {
@@ -24,7 +24,8 @@
   },
   "devDependencies": {
     "@stencil/react-output-target": "^0.5.3",
-    "lighthouse": "^12.2.1"
+    "lighthouse": "^12.2.1",
+    "serve": "^14.2.0"
   },
   "license": "MIT"
 }

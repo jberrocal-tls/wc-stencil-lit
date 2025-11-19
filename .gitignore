@@ -53,3 +53,7 @@ coverage/
 # Temporary files
 *.tmp
 *.temp
+
+# Lighthouse reports
+lighthouse-report.html
+**/lighthouse-report.html
