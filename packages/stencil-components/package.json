@@ -16,7 +16,7 @@
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
     "serve": "stencil build --serve",
-    "lighthouse": "npm run build && npm run serve -- --port 3002 & sleep 5 && lighthouse http://localhost:3002 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless\" && kill %1",
+    "lighthouse": "npm run build && npm run serve -- --port 3002 & sleep 5 && lighthouse http://localhost:3002 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless --allow-insecure-localhost --ignore-certificate-errors\" && kill %1",
     "analyze": "npm run build && stencil build --stats"
   },
   "dependencies": {
