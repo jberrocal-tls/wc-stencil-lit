@@ -1,0 +1,30 @@
+{
+  "name": "stencil-components",
+  "version": "1.0.0",
+  "description": "Stencil Web Components",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "files": [
+    "dist/",
+    "loader/"
+  ],
+  "scripts": {
+    "dev": "stencil build --dev --watch --serve",
+    "build": "stencil build",
+    "start": "stencil build --dev --watch --serve",
+    "serve": "stencil build --serve",
+    "lighthouse": "npm run build && npm run serve -- --port 3002 & sleep 5 && lighthouse http://localhost:3002 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless\" && kill %1",
+    "analyze": "npm run build && stencil build --stats"
+  },
+  "dependencies": {
+    "@stencil/core": "^4.20.0"
+  },
+  "devDependencies": {
+    "@stencil/react-output-target": "^0.5.3",
+    "lighthouse": "^12.2.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "wc-stress-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:react": "npm run dev --workspace=react-app",
+    "dev:lit": "npm run dev --workspace=lit-components",
+    "dev:stencil": "npm run dev --workspace=stencil-components",
+    "dev": "npm run dev:react & npm run dev:lit & npm run dev:stencil",
+    "build:react": "npm run build --workspace=react-app",
+    "build:lit": "npm run build --workspace=lit-components",
+    "build:stencil": "npm run build --workspace=stencil-components",
+    "build:stencil-react": "npm run build --workspace=stencil-react",
+    "build": "npm run build:lit && npm run build:stencil && npm run build:stencil-react && npm run build:react",
+    "install:all": "npm install"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

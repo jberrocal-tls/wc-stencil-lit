@@ -1,0 +1,63 @@
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7fafc;
+}
+
+.app-header {
+  background: white;
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.app-header h1 {
+  margin: 0 0 0.5rem 0;
+  color: #2d3748;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: #718096;
+  font-size: 16px;
+}
+
+.view-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.loading-container h2 {
+  color: #4a5568;
+  margin: 0;
+}
+
+.loading-container p {
+  color: #718096;
+  margin: 0.5rem 0;
+}
+
+.loading-container code {
+  background: #2d3748;
+  color: #4CAF50;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 1rem;
+}
