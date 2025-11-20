@@ -18,7 +18,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lighthouse": "npm run build && npm run preview -- --port 3001 & sleep 3 && lighthouse http://localhost:3001 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless\" && kill %1",
+    "preview:lighthouse": "vite preview --port 3001 index.preview.html",
+    "lighthouse": "npm run build && cp index.preview.html dist/index.html && npm run preview & sleep 8 && lighthouse http://localhost:3001 --output html --output-path ./lighthouse-report.html --chrome-flags=\"--headless\" ; kill $!",
     "analyze": "npm run build && vite-bundle-visualizer"
   },
   "dependencies": {
