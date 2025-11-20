@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lit Components - Performance Test</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #f7fafc;
+      }
+
+      h1 {
+        color: #2d3748;
+        margin-bottom: 2rem;
+      }
+
+      .component-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .component-section h2 {
+        margin-top: 0;
+        color: #4a5568;
+        font-size: 1.25rem;
+      }
+
+      .component-section > :not(h2) {
+        margin-top: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lit Web Components - Performance Test</h1>
+
+    <div class="component-section">
+      <h2>Select Component</h2>
+      <lit-select id="select-demo" placeholder="Choose a framework"></lit-select>
+    </div>
+
+    <div class="component-section">
+      <h2>Table Component</h2>
+      <lit-table id="table-demo"></lit-table>
+    </div>
+
+    <script type="module">
+      import * as LitComponents from './dist/index.js';
+
+      // Select demo
+      const selectEl = document.getElementById('select-demo');
+      selectEl.options = [
+        { label: 'React', value: 'react' },
+        { label: 'Vue', value: 'vue' },
+        { label: 'Angular', value: 'angular' },
+        { label: 'Svelte', value: 'svelte' },
+        { label: 'Lit', value: 'lit' },
+      ];
+
+      selectEl.addEventListener('change', (e) => {
+        console.log('Selected:', e.detail);
+      });
+
+      // Table demo
+      const tableEl = document.getElementById('table-demo');
+      tableEl.columns = [
+        { key: 'id', label: 'ID', sortable: true, width: '80px' },
+        { key: 'name', label: 'Name', sortable: true },
+        { key: 'email', label: 'Email', sortable: true },
+        { key: 'role', label: 'Role', sortable: true },
+        { key: 'status', label: 'Status', sortable: false },
+      ];
+
+      tableEl.data = [
+        { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Developer', status: 'Active' },
+        { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'Designer', status: 'Active' },
+        { id: 3, name: 'Bob Johnson', email: 'bob@example.com', role: 'Manager', status: 'Inactive' },
+        { id: 4, name: 'Alice Brown', email: 'alice@example.com', role: 'Developer', status: 'Active' },
+        { id: 5, name: 'Charlie Wilson', email: 'charlie@example.com', role: 'QA', status: 'Active' },
+      ];
+
+      tableEl.selectable = true;
+
+      tableEl.addEventListener('sort', (e) => {
+        console.log('Sort:', e.detail);
+      });
+
+      tableEl.addEventListener('row-select', (e) => {
+        console.log('Row selected:', e.detail);
+      });
+    </script>
+  </body>
+</html>
